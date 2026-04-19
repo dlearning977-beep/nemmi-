@@ -1,0 +1,37 @@
+function loadPendingJobs() {
+  db.collection(jobs)
+    .where(status, ==, pending)
+    .onSnapshot(snapshot = {
+
+      let html = ;
+
+      snapshot.forEach(doc = {
+        const job = doc.data();
+
+        html += `
+          div class=card
+            h3${job.position}h3
+            p${job.company}p
+            p${job.location}p
+
+            button onclick=approve('${doc.id}')Approvebutton
+            button onclick=reject('${doc.id}')Rejectbutton
+          div
+        `;
+      });
+
+      document.getElementById(adminJobs).innerHTML = html;
+    });
+}
+
+function approve(id) {
+  db.collection(jobs).doc(id).update({
+    status approved
+  });
+}
+
+function reject(id) {
+  db.collection(jobs).doc(id).update({
+    status rejected
+  });
+}

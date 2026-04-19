@@ -1,0 +1,21 @@
+async function postJob() {
+  const user = auth.currentUser;
+
+  const file = document.getElementById("jobPdf").files[0];
+  const ref = storage.ref("jobs/" + file.name);
+  await ref.put(file);
+  const url = await ref.getDownloadURL();
+
+  await db.collection("jobs").add({
+    company: company.value,
+    position: position.value,
+    location: location.value,
+    category: category.value,
+    pdf: url,
+    status: "pending",
+    createdBy: user.uid,
+    createdAt: new Date()
+  });
+
+  alert("Job sent for approval");
+}

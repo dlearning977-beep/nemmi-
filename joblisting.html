@@ -1,0 +1,33 @@
+function loadJobs() {
+  db.collection("jobs")
+    .where("status", "==", "approved")
+    .onSnapshot(snapshot => {
+
+      let html = "";
+
+      snapshot.forEach(doc => {
+        const job = doc.data();
+
+        html += `
+          <div class="card">
+            <h3>${job.position}</h3>
+            <p>${job.company}</p>
+            <p>${job.location}</p>
+            <p>${job.category}</p>
+
+            <button onclick="window.open('${job.pdf}')">
+              View Job PDF
+            </button>
+
+            <button onclick="apply('${job.company}','${job.position}')">
+              Apply WhatsApp
+            </button>
+          </div>
+        `;
+      });
+
+      document.getElementById("jobList").innerHTML = html;
+    });
+}
+
+loadJobs();

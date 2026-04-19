@@ -1,0 +1,16 @@
+async function uploadCV() {
+  const file = cvFile.files[0];
+
+  const ref = storage.ref("cvs/" + file.name);
+  await ref.put(file);
+  const url = await ref.getDownloadURL();
+
+  await db.collection("cvs").add({
+    name: cvName.value,
+    email: cvEmail.value,
+    file: url,
+    userId: auth.currentUser.uid
+  });
+
+  alert("CV uploaded");
+}

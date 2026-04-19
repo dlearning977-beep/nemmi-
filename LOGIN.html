@@ -1,0 +1,7 @@
+function login(email, password) {
+  auth.signInWithEmailAndPassword(email, password)
+    .then(user => {
+      checkRole(user.user.uid);
+    })
+    .catch(err => alert(err.message));
+}

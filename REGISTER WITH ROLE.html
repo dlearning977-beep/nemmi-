@@ -1,0 +1,11 @@
+function register(email, password, role) {
+  auth.createUserWithEmailAndPassword(email, password)
+    .then(user => {
+      return db.collection("users").doc(user.user.uid).set({
+        email,
+        role
+      });
+    })
+    .then(() => alert("Registered"))
+    .catch(err => alert(err.message));
+}

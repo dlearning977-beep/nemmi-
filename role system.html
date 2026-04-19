@@ -1,0 +1,9 @@
+function checkRole(uid) {
+  db.collection("users").doc(uid).get().then(doc => {
+    const role = doc.data().role;
+
+    if (role === "admin") showAdmin();
+    if (role === "employer") showEmployer();
+    if (role === "user") showUser();
+  });
+}
